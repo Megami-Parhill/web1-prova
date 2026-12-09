@@ -17,7 +17,7 @@
         <a href="<c:url value='/produtos'/>">Produtos</a>
         <c:choose>
             <c:when test="${not empty sessionScope.usuarioLogado}">
-                <span class="welcome">Olá <c:out value="${sessionScope.usuarioLogado.nome}"/></span>
+                <span class="welcome">Olá, <c:out value="${sessionScope.usuarioLogado.nome}"/></span>
                 <form method="post" action="<c:url value='/logout'/>">
                     <button type="submit">Sair</button>
                 </form>

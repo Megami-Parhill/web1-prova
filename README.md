@@ -2,75 +2,57 @@
 
 **Aluna:** Nicole de Almeida Marciano
 
+**Disciplina:** Programação para Web I
+
 **Repositório:** https://github.com/Megami-Parhill/web1-prova
 
-Este projeto foi feito para a atividade de Programação para Web I. É uma loja
-virtual simples: dá para criar uma conta, entrar, escolher produtos, montar um
-carrinho e confirmar um pedido. Os dados ficam no PostgreSQL.
+## Sobre o projeto
 
-## Acessar pelo Codespaces
+Aplicação de e-commerce desenvolvida com Java Servlets, JSP e PostgreSQL. Permite
+criar uma conta, consultar produtos, manter itens no carrinho da sessão e
+registrar pedidos.
+
+## Execução no GitHub Codespaces
 
 1. Abra o repositório no GitHub e crie um Codespace na branch `main`.
-2. Espere o PostgreSQL e o Tomcat iniciarem.
-3. Na aba **Ports**, abra a porta **8080**. Ela está configurada como pública.
-   O endereço aparece ali e é diferente para cada Codespace.
+2. O Dev Container iniciará a aplicação e o PostgreSQL.
+3. Na aba **Ports**, abra a porta `8080`, configurada como pública. O Codespaces
+   disponibilizará o endereço da aplicação.
 
-O Dev Container está em `.devcontainer/devcontainer.json`. Para rodar no
-computador, com o Docker Desktop aberto, execute na pasta do projeto:
-
-```bash
-docker compose up --build -d
-```
-
-Depois, acesse `http://localhost:8080/`. Para encerrar sem apagar os dados:
+Para compilar a aplicação no terminal do Codespace:
 
 ```bash
-docker compose down
+mvn clean package
 ```
 
-## Contas para teste
+## Credenciais de teste
 
-Estas contas são fictícias e servem apenas para testar a aplicação. A senha é
-a mesma para as três: `123456`.
-
-| Nome | E-mail |
+| E-mail | Senha |
 | --- | --- |
-| Leon "Sexy" Kennedy | `leon@email.com` |
-| Herbert Ludwig | `herbert@email.com` |
-| Albert Wesker | `wesker@email.com` |
+| `herbert@email.com` | `123456` |
 
-As contas são inseridas pelo script `src/main/resources/db/init.sql`. Também é
-possível criar outra conta pela opção **Cadastrar**.
+Também é possível criar uma conta pela página **Cadastrar**. Os dados iniciais
+estão definidos em `src/main/resources/db/init.sql`.
 
-## Como testar uma compra
+## Rotas principais
 
-1. Entre com uma das contas acima.
-2. Abra **Produtos** e adicione um item ao carrinho.
-3. No carrinho, clique em **Finalizar compra** e confira os dados.
-4. Clique em **Confirmar pedido**. A tela mostrará a confirmação e o carrinho
-   ficará vazio.
-5. Para testar o filtro, abra `/carrinho` em uma janela anônima. Sem login, a
-   aplicação deve redirecionar para `/login`.
-
-## Endpoints principais
-
-| Endereço | O que faz |
+| Rota | Funcionalidade |
 | --- | --- |
 | `/` | Página inicial |
-| `/login` | Entrar na conta |
-| `/cadastro` | Criar conta |
-| `/produtos` | Ver os produtos |
-| `/carrinho` | Ver o carrinho |
-| `/checkout` | Conferir o pedido |
-| `/pedidos` | Confirmar e registrar o pedido |
-| `/logout` | Sair da conta |
+| `/login` | Autenticação |
+| `/cadastro` | Criação de conta |
+| `/produtos` | Listagem de produtos |
+| `/carrinho` | Carrinho da sessão |
+| `/checkout` | Revisão do pedido |
+| `/pedidos` | Confirmação e registro do pedido |
+| `/logout` | Encerramento da sessão |
 
-## Capturas para a entrega
+## Teste de compra
 
-Antes de enviar a atividade, salve em `docs/capturas/`:
-
-- A aplicação aberta.
-- A página de checkout.
-- O redirecionamento para `/login` ao abrir `/carrinho` sem estar autenticado.
-
-Teste também o endereço público do Codespace em uma janela anônima.
+1. Entre com as credenciais de teste.
+2. Acesse **Produtos** e adicione um item ao carrinho.
+3. No carrinho, selecione **Finalizar compra** e confira os dados.
+4. Selecione **Confirmar pedido**. A aplicação deverá exibir a confirmação e
+   limpar o carrinho.
+5. Para testar o filtro de autenticação, abra `/carrinho` em uma janela anônima;
+   o acesso deverá redirecionar para `/login`.
