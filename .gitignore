@@ -1,0 +1,11 @@
+target/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+CREDENCIAIS-LOGIN.txt
+.env
+.env.*
+!.env.example
+*.log
